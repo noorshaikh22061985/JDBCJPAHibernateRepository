@@ -1,0 +1,9 @@
+package snippet;
+
+public class Snippet {
+	hibernate.cfg.xml
+	<!DOCTYPE hibernate-configuration PUBLIC
+	"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+	
+}
+

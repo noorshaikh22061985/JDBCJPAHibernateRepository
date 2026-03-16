@@ -1,0 +1,33 @@
+package com.demo.controller;
+
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+import com.demo.entity.Employee;
+import com.demo.service.EmployeeService;
+
+@RestController
+@RequestMapping("/employees")
+public class EmployeeController {
+
+ private final EmployeeService service;
+
+ public EmployeeController(EmployeeService service){
+  this.service = service;
+ }
+
+ @PostMapping
+ public Employee create(@RequestBody Employee emp){
+  return service.save(emp);
+ }
+
+ @GetMapping("/jpa")
+ public List<Employee> getJPA(){
+  return service.getEmployeesJPA();
+ }
+
+ @GetMapping("/jdbc")
+ public List<Employee> getJDBC(){
+  return service.getEmployeesJDBC();
+ }
+}

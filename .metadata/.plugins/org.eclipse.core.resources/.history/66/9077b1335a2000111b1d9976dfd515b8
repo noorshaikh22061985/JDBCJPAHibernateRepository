@@ -1,0 +1,33 @@
+package com.demo.service;
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+import com.demo.entity.Employee;
+import com.demo.repository.EmployeeRepository;
+import com.demo.jdbc.EmployeeJdbcRepository;
+
+@Service
+public class EmployeeService {
+
+ private final EmployeeRepository jpaRepo;
+ private final EmployeeJdbcRepository jdbcRepo;
+
+ public EmployeeService(EmployeeRepository jpaRepo,
+                        EmployeeJdbcRepository jdbcRepo){
+  this.jpaRepo = jpaRepo;
+  this.jdbcRepo = jdbcRepo;
+ }
+
+ public Employee save(Employee e){
+  return jpaRepo.save(e);
+ }
+
+ public List<Employee> getEmployeesJPA(){
+  return jpaRepo.findAll();
+ }
+
+ public List<Employee> getEmployeesJDBC(){
+  return jdbcRepo.getEmployees();
+ }
+}
